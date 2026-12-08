@@ -5,14 +5,21 @@ owner: felixstaude
 repo: snordex-status
 
 sites:
+  # While the site is password protected (test phase), 401 means "up and asking for the password".
   - name: Website
     url: https://snordex.com
+    expectedStatusCodes:
+      - 200
+      - 401
   - name: App and database
     url: https://snordex.com/api/health
     expectedStatusCodes:
       - 200
   - name: Card catalogue
     url: https://snordex.com/sets
+    expectedStatusCodes:
+      - 200
+      - 401
 
 status-website:
   # Until status.snordex.com has a CNAME to felixstaude.github.io, the page lives at
