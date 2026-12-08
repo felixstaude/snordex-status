@@ -155,7 +155,7 @@
       "24h": "24 u", "7d": "7 dagen", "30d": "30 dagen", "1y": "1 jaar", "all": "alles",
     },
     pl: {
-      "$1 is down": "$1 jest niedostępna", "$1 has degraded performance": "$1 działa wolno",
+      "$1 is down": "$1: brak dostępu", "$1 has degraded performance": "$1: działa wolno",
       " – is the site up right now?": " – czy strona teraz działa?",
       "This page runs on GitHub, independent of the SnorDex server, and checks every five minutes whether ": "Ta strona działa na GitHubie, niezależnie od serwera SnorDex, i co pięć minut sprawdza, czy ",
       " responds. Planned maintenance is announced here.": " odpowiada. Tutaj ogłaszamy planowane prace serwisowe.",
@@ -257,11 +257,27 @@
   var translate = lang === "en" ? null : compile(T[lang]);
   var originals = new WeakMap();
 
+  // Upptime prints dates as en-US ("12/8/2026, 9:25:02 PM"); show them in the chosen language.
+  var US_DATE = /(\d{1,2})\/(\d{1,2})\/(\d{4}), (\d{1,2}):(\d{2}):(\d{2}) (AM|PM)/g;
+  function localDates(text) {
+    return text.replace(US_DATE, function (all, mo, d, y, h, mi, se, ap) {
+      var hour = (Number(h) % 12) + (ap === "PM" ? 12 : 0);
+      var date = new Date(Number(y), Number(mo) - 1, Number(d), hour, Number(mi), Number(se));
+      try {
+        return date.toLocaleString(lang, { dateStyle: "medium", timeStyle: "short" });
+      } catch (e) {
+        return all;
+      }
+    });
+  }
+
   function translateNode(node) {
     if (!translate) return;
     if (node.nodeType === 3) {
       var source = originals.has(node) && originals.get(node).out === node.nodeValue ? originals.get(node).src : node.nodeValue;
       var out = translate(source);
+      var dated = localDates(out === null ? source : out);
+      if (dated !== (out === null ? source : out)) out = dated;
       if (out !== null && out !== node.nodeValue) {
         originals.set(node, { src: source, out: out });
         node.nodeValue = out;
