@@ -1,4 +1,5 @@
 # Status page for SnorDex (https://snordex.com), independent of the SnorDex server.
+# Setup runs with the GH_PAT secret (fine-grained token, only this repository).
 # Docs: https://upptime.js.org/docs/configuration
 owner: felixstaude
 repo: snordex-status
