@@ -7,11 +7,11 @@ repo: snordex-status
 sites:
   - name: Website
     url: https://snordex.com
-  - name: App und Datenbank
+  - name: App and database
     url: https://snordex.com/api/health
     expectedStatusCodes:
       - 200
-  - name: Kartenkatalog
+  - name: Card catalogue
     url: https://snordex.com/sets
 
 status-website:
@@ -20,48 +20,15 @@ status-website:
   baseUrl: /snordex-status
   logoUrl: https://raw.githubusercontent.com/felixstaude/snordex-status/master/assets/snordex.svg
   name: SnorDex Status
-  introTitle: "**SnorDex** – ist die Seite gerade erreichbar?"
-  introMessage: Diese Seite läuft unabhängig vom SnorDex-Server bei GitHub und prüft alle fünf Minuten, ob [snordex.com](https://snordex.com) antwortet. Geplante Wartungen stehen hier als Hinweis.
+  introTitle: "**SnorDex** – is the site up right now?"
+  introMessage: This page runs on GitHub, independent of the SnorDex server, and checks every five minutes whether [snordex.com](https://snordex.com) responds. Planned maintenance is announced here.
   theme: light
   navbar:
     - title: Status
       href: /
     - title: SnorDex
       href: https://snordex.com
-  i18n:
-    activeIncidents: Aktuelle Störungen
-    allSystemsOperational: Alles läuft
-    incidentReport: "Störung #$NUMBER →"
-    activeIncidentSummary: Seit $DATE, $POSTS Beiträge
-    anIncidentReport: Störungsbericht
-    pastIncidents: Frühere Störungen
-    pastIncidentsResolved: Behoben nach $MINUTES Minuten, $POSTS Beiträge
-    liveStatus: Live-Status
-    overallUptime: "Verfügbarkeit gesamt: $UPTIME"
-    overallUptimeTitle: Verfügbarkeit gesamt
-    averageResponseTime: "Mittlere Antwortzeit: $TIMEms"
-    averageResponseTimeTitle: Mittlere Antwortzeit
-    sevelDayResponseTime: Antwortzeit (7 Tage)
-    responseTimeMs: Antwortzeit (ms)
-    up: Erreichbar
-    down: Nicht erreichbar
-    degraded: Langsam
-    ms: ms
-    loading: Lädt …
-    navGitHub: GitHub
-    footer: Diese Seite ist [Open Source]($REPO) und läuft mit [Upptime](https://upptime.js.org).
-    rateLimitExceeded: Zu viele Anfragen an GitHub, bitte später neu laden
-    errorTitle: Fehler
-    errorIntro: Die Daten konnten nicht geladen werden.
-    errorText: Bitte später noch einmal versuchen.
-    errorHome: Zur Startseite
-    pastScheduledMaintenance: Frühere Wartungen
-    scheduledMaintenance: Geplante Wartung
-    scheduledMaintenanceSummaryStarted: Seit $DATE, $DURATION Minuten
-    scheduledMaintenanceSummaryStarts: Ab $DATE, $DURATION Minuten
-    startedAt: Begonnen
-    startsAt: Beginnt
-    duration: Dauer
-    durationMin: $DURATION Minuten
-    incidentCompleted: Abgeschlossen
-    incidentScheduled: Geplant
+  # The page is built in English; assets/i18n.js translates it in the browser into all SnorDex
+  # languages (de, en, es, it, fr, nl, pl, pt) and adds a language menu.
+  scripts:
+    - src: /snordex-status/i18n.js
