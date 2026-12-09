@@ -3,6 +3,9 @@
 # Docs: https://upptime.js.org/docs/configuration
 owner: felixstaude
 repo: snordex-status
+# Incidents (issues opened when a check fails) are assigned to Felix, so GitHub notifies him.
+assignees:
+  - felixstaude
 
 sites:
   # While the site is password protected (test phase), 401 means "up and asking for the password".

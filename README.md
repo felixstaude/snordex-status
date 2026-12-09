@@ -1,6 +1,6 @@
 # [📈 Live Status](https://felixstaude.github.io/snordex-status): <!--live status--> **🟩 All systems operational**
 
-This repository contains the open-source uptime monitor and status page for [Felix Staude](https://felixstaude.github.io/snordex-status), powered by [Upptime](https://github.com/upptime/upptime).
+This repository contains the open-source uptime monitor and status page for [SnorDex](https://snordex.com), powered by [Upptime](https://github.com/upptime/upptime).
 
 [![Uptime CI](https://github.com/felixstaude/snordex-status/workflows/Uptime%20CI/badge.svg)](https://github.com/felixstaude/snordex-status/actions/workflows/uptime.yml)
 [![Response Time CI](https://github.com/felixstaude/snordex-status/workflows/Response%20Time%20CI/badge.svg)](https://github.com/felixstaude/snordex-status/actions/workflows/response-time.yml)
