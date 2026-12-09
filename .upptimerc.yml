@@ -23,6 +23,11 @@ sites:
     expectedStatusCodes:
       - 200
       - 401
+  # 503 when the last good database backup is older than 26 hours (snordexctl, issue #137).
+  - name: Backups
+    url: https://snordex.com/__gate/backup
+    expectedStatusCodes:
+      - 200
 
 status-website:
   # Until status.snordex.com has a CNAME to felixstaude.github.io, the page lives at
