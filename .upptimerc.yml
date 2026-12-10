@@ -1,6 +1,8 @@
 # Status page for SnorDex (https://snordex.com), independent of the SnorDex server.
 # Setup runs with the GH_PAT secret (fine-grained token, only this repository).
 # Docs: https://upptime.js.org/docs/configuration
+# A commit to this file re-runs Setup CI, which regenerates the workflows and wakes up GitHub's
+# scheduled checks again when they have stopped (last time: 9 Dec 2026, no checks for 13 hours).
 owner: felixstaude
 repo: snordex-status
 # Incidents (issues opened when a check fails) are assigned to Felix, so GitHub notifies him.
