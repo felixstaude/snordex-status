@@ -10,12 +10,11 @@ assignees:
   - felixstaude
 
 sites:
-  # While the site is password protected (test phase), 401 means "up and asking for the password".
+  # The site is public since 11 Dec 2026: only 200 counts as up (401 would mean the password is back).
   - name: Website
     url: https://snordex.com
     expectedStatusCodes:
       - 200
-      - 401
   - name: App and database
     url: https://snordex.com/api/health
     expectedStatusCodes:
@@ -24,7 +23,6 @@ sites:
     url: https://snordex.com/sets
     expectedStatusCodes:
       - 200
-      - 401
   # 503 when the last good database backup is older than 26 hours (snordexctl, issue #137).
   - name: Backups
     url: https://snordex.com/__gate/backup
