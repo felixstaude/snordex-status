@@ -1,8 +1,9 @@
-blank_issues_enabled: true
+# Issues in this repository are written by the SnorDex app and by the status checks only.
+# No templates and no blank issues: a template with a label would let anyone on GitHub create a
+# labelled issue, and Upptime treats every open issue labelled "maintenance" as a planned
+# maintenance (SnorDex issue #343).
+blank_issues_enabled: false
 contact_links:
-  - name: Feature requests and ideas
-    url: https://github.com/orgs/upptime/discussions/new?category=ideas
-    about: Suggest an idea for this project
-  - name: Questions
-    url: https://github.com/orgs/upptime/discussions/new?category=q-a
-    about: Please ask and answer questions here
+  - name: SnorDex
+    url: https://snordex.com
+    about: Questions and feedback go through the website.
