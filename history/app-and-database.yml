@@ -1,7 +1,7 @@
 url: https://snordex.com/api/health
-status: up
-code: 200
-responseTime: 550
-lastUpdated: 2026-12-29T04:30:50.229Z
+status: down
+code: 503
+responseTime: 311
+lastUpdated: 2026-12-29T12:15:44.517Z
 startTime: 2026-12-08T21:24:35.405Z
 generator: Upptime <https://github.com/upptime/upptime>
